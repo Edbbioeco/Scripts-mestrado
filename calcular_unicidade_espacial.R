@@ -71,4 +71,4 @@ parcelas_cent <- parcelas |>
 parcelas_cent
 
 ggplot() +
-  geom_sf(data = parcelas_cent, color = "black", size = 5))
+  geom_sf(data = parcelas_cent, color = "black", size = 5)
