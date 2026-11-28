@@ -62,3 +62,13 @@ parcelas
 
 ggplot() +
   geom_sf(data = parcelas, color = "black", linewidth = 1)
+
+### Extrair centróides ----
+
+parcelas_cent <- parcelas |>
+  sf::st_centroid()
+
+parcelas_cent
+
+ggplot() +
+  geom_sf(data = parcelas_cent, color = "black", size = 5))
