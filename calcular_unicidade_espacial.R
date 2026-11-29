@@ -99,3 +99,12 @@ unicidade_hell <- especies |>
   uniqueness()
 
 unicidade_hell
+
+## Ruggiero ----
+
+unicade_rug <- especies |>
+  tibble::column_to_rownames(var = "Unidade Amostral") |>
+  beta_rlb_ab() |>
+  uniqueness()
+
+unicade_rug
