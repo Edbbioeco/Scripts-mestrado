@@ -153,3 +153,39 @@ matriz_espacial <- parcelas |>
   as.dist()
 
 matriz_espacial
+
+# Teste de Mantel parcial ----
+
+purrr::map(
+  matrizes_unicidade,
+  \(unicidade){
+
+    purrr::map(
+      matrizes_ambientais,
+      \(matriz){
+
+        vegan::mantel.partial(unicidade,
+                              matriz,
+                              matriz_espacial)
+
+        }
+      )
+
+    },
+  .progress = TRUE) |>
+  purrr::set_names(
+
+    tidyr::expand_grid(unicidade = matrizes_unicidade |> names(),
+                       var = matrizes_ambientais |> names()) |>
+      dplyr::mutate(nome = purrr::map2(
+        unicidade,
+        var,
+        \(unicidade, var){
+
+          paste0(unicidade, "_", var)
+
+          }
+        )) |>
+      dplyr::pull(nome)
+
+    )
