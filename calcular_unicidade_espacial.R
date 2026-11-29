@@ -195,3 +195,24 @@ mantel_parcial <- purrr::map(
     )
 
 mantel_parcial
+
+## Extrair estatísticas dos testes de mantel parcial ----
+
+df_mantel_parcial <- purrr::imap_dfr(
+  mantel_parcial,
+  \(modelo, id){
+
+    tibble::tibble(r = modelo$statistic,
+                   p = modelo$signif,
+                   modelo = id,
+                   signficancia = dplyr::case_when(
+
+                     p < 0.05 ~ "sim",
+                     .default = "não"
+
+                   ))
+
+    },
+  .progress = TRUE)
+
+df_mantel_parcial
