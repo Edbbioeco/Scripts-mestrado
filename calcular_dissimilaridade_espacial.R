@@ -11,3 +11,11 @@ library(betapart)
 library(vegan)
 
 library(janitor)
+
+# Dados ----
+
+## Abundância de espécies ----
+
+### Importar ----
+
+especies <- readxl::read_xlsx("C:/Users/LENOVO/OneDrive/Documentos/projeto mestrado/dados/matriz_composicao.xlsx")
