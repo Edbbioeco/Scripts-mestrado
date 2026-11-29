@@ -145,3 +145,11 @@ matrizes_ambientais <- purrr::map(
                      names())
 
 matrizes_ambientais
+
+## Matriz de distância geodésica ----
+
+matriz_espacial <- parcelas |>
+  sf::st_distance() |>
+  as.dist()
+
+matriz_espacial
