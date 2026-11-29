@@ -108,3 +108,22 @@ unicade_rug <- especies |>
   uniqueness()
 
 unicade_rug
+
+# Matrizes de distância ----
+
+## Matrizes de distância das unicidades ----
+
+matrizes_unicidade <- ls(pattern = "^unicidade_") |>
+  mget(envir = globalenv()) |>
+  purrr::map(
+    \(vetor){
+
+      vetor |>
+       tibble::enframe() |>
+        tibble::column_to_rownames(var = "name") |>
+        vegan::vegdist(method = "euclidean")
+
+      },
+    .progress = TRUE)
+
+matrizes_unicidade
