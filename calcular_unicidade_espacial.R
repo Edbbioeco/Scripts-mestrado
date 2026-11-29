@@ -127,3 +127,21 @@ matrizes_unicidade <- ls(pattern = "^unicidade_") |>
     .progress = TRUE)
 
 matrizes_unicidade
+
+## Matrizes ambientais ----
+
+matrizes_ambientais <- purrr::map(
+  ambientais[c(2, 4, 5:8)] |> names(),
+  \(var){
+
+    ambientais[c("Unidade Amostral", var)] |>
+      tibble::column_to_rownames(var = "Unidade Amostral") |>
+      vegan::vegdist(method = "euclidean")
+
+    },
+  .progress = TRUE) |>
+  purrr::set_names(ambientais[c(2, 4, 5:8)] |>
+                     janitor::clean_names() |>
+                     names())
+
+matrizes_ambientais
