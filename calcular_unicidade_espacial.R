@@ -102,12 +102,12 @@ unicidade_hell
 
 ## Ruggiero ----
 
-unicade_rug <- especies |>
+unicidade_rug <- especies |>
   tibble::column_to_rownames(var = "Unidade Amostral") |>
   beta_rlb_ab() |>
   uniqueness()
 
-unicade_rug
+unicidade_rug
 
 # Matrizes de distância ----
 
