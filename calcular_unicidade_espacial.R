@@ -157,7 +157,9 @@ matriz_espacial
 
 # Teste de Mantel parcial ----
 
-purrr::map(
+## Calcular ----
+
+mantel_parcial <- purrr::map(
   matrizes_unicidade,
   \(unicidade){
 
@@ -191,3 +193,5 @@ purrr::map(
       dplyr::pull(nome)
 
     )
+
+mantel_parcial
