@@ -149,6 +149,7 @@ matrizes_ambientais
 ## Matriz de distância geodésica ----
 
 matriz_espacial <- parcelas |>
+  dplyr::filter(Trlh.Pr != "1-1") |>
   sf::st_distance() |>
   as.dist()
 
