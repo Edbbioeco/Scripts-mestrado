@@ -174,6 +174,7 @@ purrr::map(
 
     },
   .progress = TRUE) |>
+  purrr::flatten() |>
   purrr::set_names(
 
     tidyr::expand_grid(unicidade = matrizes_unicidade |> names(),
