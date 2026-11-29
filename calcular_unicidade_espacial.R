@@ -75,6 +75,10 @@ ggplot() +
 
 # Unicidade ----
 
+## Importar função ----
+
+source("https://raw.githubusercontent.com/Edbbioeco/Scripts-mestrado/main/ruggiero_indices.R")
+
 ## Bray-curtis ----
 
 unicidade_bray <- especies |>
