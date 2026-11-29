@@ -72,3 +72,15 @@ parcelas_cent
 
 ggplot() +
   geom_sf(data = parcelas_cent, color = "black", size = 5)
+
+# Unicidade ----
+
+## Bray-curtis ----
+
+unicidade_bray <- especies |>
+  tibble::column_to_rownames(var = "Unidade Amostral") |>
+  betapart::beta.pair.abund() |>
+  purrr::pluck("beta.bray") |>
+  uniqueness()
+
+unicidade_bray
