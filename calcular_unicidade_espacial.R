@@ -10,6 +10,8 @@ library(betapart)
 
 library(vegan)
 
+library(janitor)
+
 library(performance)
 
 library(broom)
