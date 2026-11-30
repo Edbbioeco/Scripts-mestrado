@@ -96,3 +96,20 @@ matriz_geo <- parcelas_cent |>
   as.dist()
 
 matriz_geo
+
+# Teste de mantel parcial ----
+
+## Criar modelos ----
+
+modelos_mantel_parcial <- purrr::map(
+  matrizes_amb,
+  \(matriz){
+
+    vegan::mantel.partial(matriz_comp,
+                          matriz,
+                          matriz_geo)
+
+    },
+  .progress = TRUE)
+
+modelos_mantel_parcial
