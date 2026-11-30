@@ -129,7 +129,7 @@ modelos_mantel_parcial <- purrr::map(
       matriz_composicao,
       \(componentes){
 
-        map(
+        purrr::map(
           matrizes_amb,
           \(matrizes_ambientais){
 
