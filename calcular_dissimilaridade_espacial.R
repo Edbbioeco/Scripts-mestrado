@@ -43,3 +43,10 @@ ambientais |> dplyr::glimpse()
 ### Importar ----
 
 parcelas <- sf::st_read("C:/Users/LENOVO/OneDrive/Documentos/projeto mestrado/dados/saltinho_ppbio_parcelas.shp")
+
+### Visualizar ----
+
+parcelas
+
+ggplot() +
+  geom_sf(data = parcelas, color = "black", linewidth = 1)
