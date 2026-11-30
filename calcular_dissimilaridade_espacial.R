@@ -203,14 +203,34 @@ df_mantel_parcial |>
 ## Calcular teste de mantel ----
 
 modelos_mantel_espacial <- purrr::map(
-  matriz_comp,
+  ls(pattern = "^matriz_comp_") |>
+    mget(envir = globalenv()),
   \(matriz_composicao){
 
-    vegan::mantel(matriz_composicao,
-                  matriz_geo)
+    purrr::map(
+      matriz_composicao,
+      \(componente){
 
-  },
-  .progress = TRUE)
+        vegan::mantel(componente,
+                      matriz_geo)
+
+        }
+      )
+
+    },
+  .progress = TRUE) |>
+  purrr::flatten() |>
+  purrr::set_names(purrr::map(
+    ls(pattern = "^matriz_comp_",
+       envir = globalenv()) |>
+      mget(envir = globalenv()),
+    \(matriz){
+
+      matriz |> names()
+
+    }) |>
+      purrr::list_c() |>
+      as.character())
 
 modelos_mantel_espacial
 
