@@ -65,6 +65,18 @@ ggplot() +
 
 ## Composição ----
 
+## Bray-Curtis ----
+
+matriz_comp_bray <- especies |>
+  tibble::column_to_rownames(var = "Unidade Amostral") |>
+  vegan::decostand(method = "hellinger") |>
+  betapart::beta.pair.abund() |>
+  purrr::set_names(c("substituicao",
+                     "aninhamento",
+                     "sorensen"))
+
+matriz_comp_bray
+
 ### Sorensen ----
 
 matriz_comp_sorensen <- especies |>
