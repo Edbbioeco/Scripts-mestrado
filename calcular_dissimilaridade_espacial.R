@@ -179,3 +179,24 @@ modelos_mantel_espacial <- purrr::map(
   .progress = TRUE)
 
 modelos_mantel_espacial
+
+## Criar dataframe dos modelos ----
+
+df_mantel_espacial <- purrr::imap_dfr(
+  modelos_mantel_espacial,
+  \(modelo, id){
+
+    tibble::tibble(r = modelo$statistic,
+                   p = modelo$signif,
+                   variavel = id,
+                   signficancia = dplyr::case_when(
+
+                     p < 0.05 ~ "sim",
+                     .default = "não"
+
+                   ))
+
+  },
+  .progress = TRUE)
+
+df_mantel_espacial
