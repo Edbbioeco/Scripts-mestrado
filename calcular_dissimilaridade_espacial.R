@@ -65,7 +65,9 @@ ggplot() +
 
 ## Composição ----
 
-matriz_comp <- especies |>
+### Sorensen ----
+
+matriz_comp_sorensen <- especies |>
   tibble::column_to_rownames(var = "Unidade Amostral") |>
   vegan::decostand(method = "pa") |>
   betapart::beta.pair() |>
@@ -73,7 +75,7 @@ matriz_comp <- especies |>
                      "aninhamento",
                      "sorensen"))
 
-matriz_comp
+matriz_comp_sorensen
 
 ## Matrizes ambientais ----
 
