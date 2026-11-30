@@ -67,10 +67,11 @@ ggplot() +
 
 matriz_comp <- especies |>
   tibble::column_to_rownames(var = "Unidade Amostral") |>
-  betapart::beta.pair.abund() |>
-  purrr::set_names(c("variacao-balanceada",
-                     "gradiente_de_variacao",
-                     "bray_curtis"))
+  vegan::decostand(method = "pa") |>
+  betapart::beta.pair() |>
+  purrr::set_names(c("substituicao",
+                     "aninhamento",
+                     "sorensen"))
 
 matriz_comp
 
@@ -162,3 +163,19 @@ df_mantel_parcial <- purrr::imap_dfr(
   .progress = TRUE)
 
 df_mantel_parcial
+
+# Teste de mantel para apenas distância ----
+
+## Calcular teste de mantel ----
+
+modelos_mantel_espacial <- purrr::map(
+  matriz_comp,
+  \(matriz_composicao){
+
+    vegan::mantel(matriz_composicao,
+                  matriz_geo)
+
+  },
+  .progress = TRUE)
+
+modelos_mantel_espacial
