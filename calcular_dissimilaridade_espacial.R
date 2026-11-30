@@ -106,15 +106,39 @@ matriz_geo
 ## Criar modelos ----
 
 modelos_mantel_parcial <- purrr::map(
-  matrizes_amb,
-  \(matriz){
+  matriz_comp,
+  \(matriz_composicao){
 
-    vegan::mantel.partial(matriz_comp,
-                          matriz,
-                          matriz_geo)
+    purrr::map(
+      matrizes_amb,
+      \(matrizes_ambientais){
 
-    },
-  .progress = TRUE)
+        vegan::mantel.partial(matriz_composicao,
+                              matrizes_ambientais,
+                              matriz_geo)
+
+      }
+    )
+
+  },
+  .progress = TRUE) |>
+  purrr::flatten() |>
+  purrr::set_names(
+
+    tidyr::expand_grid(unicidade = matriz_comp |> names(),
+                       var = matrizes_amb |> names()) |>
+      dplyr::mutate(nome = purrr::map2(
+        unicidade,
+        var,
+        \(unicidade, var){
+
+          paste0(unicidade, " - ", var)
+
+        }
+      )) |>
+      dplyr::pull(nome)
+
+  )
 
 modelos_mantel_parcial
 
