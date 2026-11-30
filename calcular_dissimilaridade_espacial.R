@@ -121,33 +121,52 @@ matriz_geo
 ## Criar modelos ----
 
 modelos_mantel_parcial <- purrr::map(
-  matriz_comp,
+  ls(pattern = "^matriz_comp_") |>
+    mget(envir = globalenv()),
   \(matriz_composicao){
 
     purrr::map(
-      matrizes_amb,
-      \(matrizes_ambientais){
+      matriz_composicao,
+      \(componentes){
 
-        vegan::mantel.partial(matriz_composicao,
-                              matriz_geo,
-                              matrizes_ambientais)
+        map(
+          matrizes_amb,
+          \(matrizes_ambientais){
 
-      }
-    )
+            vegan::mantel.partial(componentes,
+                                  matrizes_ambientais,
+                                  matriz_geo)
 
-  },
+            }
+          )
+
+        }
+      ) |>
+      purrr::flatten()
+
+    },
   .progress = TRUE) |>
   purrr::flatten() |>
   purrr::set_names(
 
-    tidyr::expand_grid(unicidade = matriz_comp |> names(),
-                       var = matrizes_amb |> names()) |>
-      dplyr::mutate(nome = purrr::map2(
-        unicidade,
-        var,
-        \(unicidade, var){
+    tidyr::expand_grid(matriz = purrr::map(
+      ls(pattern = "^matriz_comp_",
+         envir = globalenv()) |>
+        mget(envir = globalenv()),
+      \(matriz){
 
-          paste0(unicidade, " - espacial - ", var)
+        matriz |> names()
+
+        }) |>
+        purrr::list_c() |>
+        as.character(),
+                       var = matrizes_amb |> names()) |>
+      dplyr::mutate(nome = purrr::map2_chr(
+        matriz,
+        var,
+        \(matriz, var){
+
+          paste0(matriz, " - ", var, " - espacial")
 
         }
       )) |>
