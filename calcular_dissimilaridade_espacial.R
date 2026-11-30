@@ -92,6 +92,7 @@ matrizes_amb
 ## Matriz de distância geográfica ----
 
 matriz_geo <- parcelas_cent |>
+  dplyr::filter(Trlh.Pr != "1-1") |>
   sf::st_distance() |>
   as.dist()
 
