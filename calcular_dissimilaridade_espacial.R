@@ -37,3 +37,9 @@ ambientais <-readxl::read_xlsx("C:/Users/LENOVO/OneDrive/Documentos/projeto mest
 ambientais
 
 ambientais |> dplyr::glimpse()
+
+## Parcelas de amostragem ----
+
+### Importar ----
+
+parcelas <- sf::st_read("C:/Users/LENOVO/OneDrive/Documentos/projeto mestrado/dados/saltinho_ppbio_parcelas.shp")
