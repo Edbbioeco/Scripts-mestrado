@@ -114,3 +114,24 @@ modelos_mantel_parcial <- purrr::map(
   .progress = TRUE)
 
 modelos_mantel_parcial
+
+## Criar dataframe dos modelos ----
+
+df_mantel_parcial <- purrr::imap_dfr(
+  modelos_mantel_parcial,
+  \(modelo, id){
+
+    tibble::tibble(r = modelo$statistic,
+                   p = modelo$signif,
+                   variavel = id,
+                   signficancia = dplyr::case_when(
+
+                     p < 0.05 ~ "sim",
+                     .default = "não"
+
+                   ))
+
+  },
+  .progress = TRUE)
+
+df_mantel_parcial
