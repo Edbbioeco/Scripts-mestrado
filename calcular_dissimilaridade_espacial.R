@@ -114,8 +114,8 @@ modelos_mantel_parcial <- purrr::map(
       \(matrizes_ambientais){
 
         vegan::mantel.partial(matriz_composicao,
-                              matrizes_ambientais,
-                              matriz_geo)
+                              matriz_geo,
+                              matrizes_ambientais)
 
       }
     )
@@ -132,7 +132,7 @@ modelos_mantel_parcial <- purrr::map(
         var,
         \(unicidade, var){
 
-          paste0(unicidade, " - ", var)
+          paste0(unicidade, " - espacial - ", var)
 
         }
       )) |>
