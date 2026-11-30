@@ -77,7 +77,7 @@ matriz_comp
 ## Matrizes ambientais ----
 
 matrizes_amb <- purrr::map(
-  ambientais[c(2, 4, 5:8)] |> names(),
+  ambientais[c(2, 4, 6:8)] |> names(),
   \(var){
 
     ambientais[c("Unidade Amostral", var)] |>
@@ -86,7 +86,7 @@ matrizes_amb <- purrr::map(
 
   },
   .progress = TRUE) |>
-  purrr::set_names(ambientais[c(2, 4, 5:8)] |>
+  purrr::set_names(ambientais[c(2, 4, 6:8)] |>
                      janitor::clean_names() |>
                      names())
 
