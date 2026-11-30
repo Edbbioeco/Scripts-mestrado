@@ -88,3 +88,11 @@ matrizes_amb <- purrr::map(
                      names())
 
 matrizes_amb
+
+## Matriz de distância geográfica ----
+
+matriz_geo <- parcelas_cent |>
+  sf::st_distance() |>
+  as.dist()
+
+matriz_geo
