@@ -60,3 +60,13 @@ parcelas_cent
 
 ggplot() +
   geom_sf(data = parcelas_cent, color = "black", size = 5)
+
+# Matrizes de didsimilaridade ----
+
+## Composição ----
+
+matriz_comp <- especies |>
+  tibble::column_to_rownames(var = "Unidade Amostral") |>
+  vegan::vegdist()
+
+matriz_comp
