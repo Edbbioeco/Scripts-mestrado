@@ -195,7 +195,8 @@ df_mantel_parcial <- purrr::imap_dfr(
   },
   .progress = TRUE)
 
-df_mantel_parcial
+df_mantel_parcial |>
+  print(n = Inf)
 
 # Teste de mantel para apenas distância ----
 
