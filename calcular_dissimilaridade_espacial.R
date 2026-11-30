@@ -67,7 +67,10 @@ ggplot() +
 
 matriz_comp <- especies |>
   tibble::column_to_rownames(var = "Unidade Amostral") |>
-  vegan::vegdist()
+  betapart::beta.pair.abund() |>
+  purrr::set_names(c("variacao-balanceada",
+                     "gradiente_de_variacao",
+                     "bray_curtis"))
 
 matriz_comp
 
