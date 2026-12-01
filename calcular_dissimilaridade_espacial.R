@@ -275,3 +275,18 @@ df_vetor_comp <- purrr::map(
   dplyr::bind_cols()
 
 df_vetor_comp
+
+### Matrizes ambientais ----
+
+df_vetor_amb <- purrr::map(
+  matrizes_amb,
+  \(matriz){
+
+    matriz |>
+      as.numeric()
+
+  },
+  .progress = TRUE) |>
+  dplyr::bind_cols()
+
+df_vetor_amb
