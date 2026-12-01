@@ -292,6 +292,15 @@ df_vetor_amb <- purrr::map(
 df_vetor_amb
 
 
+### Matriz geográfica ----
+
+df_vetor_geo <- matriz_geo |>
+  as.numeric() |>
+  dplyr::bind_cols() |>
+  dplyr::rename(geografica = 1)
+
+df_vetor_geo
+
 ## Unir os dados ----
 
 vetores_df <- ls(pattern = "^df_vetor_") |>
