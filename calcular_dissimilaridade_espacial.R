@@ -303,7 +303,15 @@ df_vetor_geo
 
 ## Unir os dados ----
 
-vetores_df <- ls(pattern = "^df_vetor_") |>
+vetores_df <- purrr::map_chr(
+    c(2, 1, 3),
+    \(id){
+
+      ls(pattern = "^df_vetor_",
+         envir = globalenv())[id]
+
+      },
+    .progress = TRUE) |>
   mget(envir = globalenv()) |>
   dplyr::bind_cols()
 
