@@ -290,3 +290,14 @@ df_vetor_amb <- purrr::map(
   dplyr::bind_cols()
 
 df_vetor_amb
+
+
+## Unir os dados ----
+
+vetores_df <- ls(pattern = "^df_vetor_") |>
+  mget(envir = globalenv()) |>
+  dplyr::bind_cols()
+
+vetores_df
+
+vetores_df |> dplyr::glimpse()
