@@ -254,3 +254,24 @@ df_mantel_espacial <- purrr::imap_dfr(
   .progress = TRUE)
 
 df_mantel_espacial
+
+# Gráficos ----
+
+## Extrair os vetores das matrizes de distância ----
+
+### Matrizes de composição ----
+
+df_vetor_comp <- purrr::map(
+  ls(pattern = "^matriz_comp_") |>
+    mget(envir = globalenv()) |>
+    purrr::flatten(),
+  \(componente){
+
+    componente |>
+      as.numeric()
+
+    },
+  .progress = TRUE) |>
+  dplyr::bind_cols()
+
+df_vetor_comp
