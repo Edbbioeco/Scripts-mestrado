@@ -140,3 +140,43 @@ dados_uni_amb <- dados_uni_amb |>
                 grupo = 1 |> factor())
 
 dados_uni_amb
+
+## Criar os modelos ----
+
+modelos_glm <- purrr::pmap(
+  tidyr::expand_grid(unicidade = dados_uni_amb[1:3] |>
+                       janitor::clean_names() |>
+                       names(),
+                     var = dados_uni_amb[4:8] |>
+                       janitor::clean_names() |>
+                       names()),
+  \(unicidade, var){
+
+    formula <- paste0(unicidade, " ~ ", var, " + gau(posicao + 0 | grupo)") |>
+      as.formula()
+
+    glmmTMB::glmmTMB(formula,
+                     family = glmmTMB::beta_family(link = "logit"),
+                     data = dados_uni_amb |> janitor::clean_names())
+
+  },
+  .progress = TRUE) |>
+  purrr::set_names(tidyr::expand_grid(unicidade = dados_uni_amb[1:3] |>
+                                        janitor::clean_names() |>
+                                        names(),
+                                      var = dados_uni_amb[4:8] |>
+                                        janitor::clean_names() |>
+                                        names()) |>
+                     dplyr::mutate(nome = purrr::map2(
+                       unicidade,
+                       var,
+                       \(unicidade, var){
+
+                         paste0(unicidade, " - ", var)
+
+                         }
+                       )
+                     ) |>
+                     dplyr::pull(nome))
+
+modelos_glm
