@@ -201,3 +201,27 @@ purrr::imap(
 
     },
   .progress = TRUE)
+
+### Valores ----
+
+purrr::imap_dfr(
+  modelos_glm,
+  \(modelo, nome){
+
+    i_moran <- modelo |>
+      DHARMa::simulateResiduals(plot = FALSE) |>
+      DHARMa::testSpatialAutocorrelation(x = dados_uni_amb$X,
+                                         y = dados_uni_amb$Y,
+                                         plot = FALSE)
+
+    tibble(`I observado` = i_moran |>
+             purrr::pluck("statistic") |>
+             purrr::pluck("observed"),
+           `I esperado` = i_moran |>
+             purrr::pluck("statistic") |>
+             purrr::pluck("expected"),
+           p = i_moran |> purrr::pluck("p.value"),
+           modelo = nome)
+
+  },
+  .progress = TRUE)
