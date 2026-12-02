@@ -422,3 +422,18 @@ graficos_mantel_parcial <- purrr::map(
                             unique()))
 
 graficos_mantel_parcial
+
+purrr::imap(
+  graficos_mantel_parcial,
+  \(grafico, nome){
+
+    ggsave(plot = grafico,
+           filename = paste0(
+             "C:/Users/LENOVO/OneDrive/Documentos/projeto mestrado/dados/testes_mantel/",
+             nome,
+             ".png"),
+           height = 12,
+           width = 16)
+
+    },
+  .progress = TRUE)
