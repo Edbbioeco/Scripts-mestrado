@@ -111,110 +111,13 @@ unicidade_rug <- especies |>
 
 unicidade_rug
 
-# Matrizes de distância ----
+# Modelo linear beta espacial ----
 
-## Matrizes de distância das unicidades ----
+## Extrair latitude e longitude ----
 
-matrizes_unicidade <- ls(pattern = "^unicidade_") |>
-  mget(envir = globalenv()) |>
-  purrr::map(
-    \(vetor){
-
-      vetor |>
-       tibble::enframe() |>
-        tibble::column_to_rownames(var = "name") |>
-        vegan::vegdist(method = "euclidean")
-
-      },
-    .progress = TRUE)
-
-matrizes_unicidade
-
-## Matrizes ambientais ----
-
-matrizes_ambientais <- purrr::map(
-  ambientais[c(2, 4, 5:8)] |> names(),
-  \(var){
-
-    ambientais[c("Unidade Amostral", var)] |>
-      tibble::column_to_rownames(var = "Unidade Amostral") |>
-      vegan::vegdist(method = "euclidean")
-
-    },
-  .progress = TRUE) |>
-  purrr::set_names(ambientais[c(2, 4, 5:8)] |>
-                     janitor::clean_names() |>
-                     names())
-
-matrizes_ambientais
-
-## Matriz de distância geodésica ----
-
-matriz_espacial <- parcelas |>
+coord <- parcelas_cent |>
   dplyr::filter(Trlh.Pr != "1-1") |>
-  sf::st_distance() |>
-  as.dist()
+  sf::st_coordinates() |>
+  as.data.frame()
 
-matriz_espacial
-
-# Teste de Mantel parcial ----
-
-## Calcular ----
-
-mantel_parcial <- purrr::map(
-  matrizes_unicidade,
-  \(unicidade){
-
-    purrr::map(
-      matrizes_ambientais,
-      \(matriz){
-
-        vegan::mantel.partial(unicidade,
-                              matriz,
-                              matriz_espacial)
-
-        }
-      )
-
-    },
-  .progress = TRUE) |>
-  purrr::flatten() |>
-  purrr::set_names(
-
-    tidyr::expand_grid(unicidade = matrizes_unicidade |> names(),
-                       var = matrizes_ambientais |> names()) |>
-      dplyr::mutate(nome = purrr::map2(
-        unicidade,
-        var,
-        \(unicidade, var){
-
-          paste0(unicidade, "_", var)
-
-          }
-        )) |>
-      dplyr::pull(nome)
-
-    )
-
-mantel_parcial
-
-## Extrair estatísticas dos testes de mantel parcial ----
-
-df_mantel_parcial <- purrr::imap_dfr(
-  mantel_parcial,
-  \(modelo, id){
-
-    tibble::tibble(r = modelo$statistic,
-                   p = modelo$signif,
-                   modelo = id,
-                   signficancia = dplyr::case_when(
-
-                     p < 0.05 ~ "sim",
-                     .default = "não"
-
-                   ))
-
-    },
-  .progress = TRUE)
-
-df_mantel_parcial
+coord
