@@ -341,3 +341,17 @@ df_significancias <- ls(pattern = "^df_mantel_") |>
                 variavel = variavel |> stringr::word(1))
 
 df_significancias
+
+## Unir os dados ----
+
+df_unido <- vetores_df |>
+  tidyr::pivot_longer(cols = 1:6,
+                      names_to = "variavel",
+                      values_to = "Dissimilaridade da composição") |>
+  tidyr::pivot_longer(cols = 1:6,
+                      names_to = "var",
+                      values_to = "Distância") |>
+  dplyr::left_join(df_significancias,
+                   by = c("variavel", "var"))
+
+df_unido
