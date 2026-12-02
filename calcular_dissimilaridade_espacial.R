@@ -483,3 +483,7 @@ df_unido |>
         strip.text = element_text(color = "black", size = 20),
         strip.background = element_rect(color = "black", fill = "gray",
                                         linewidth = 2))
+
+ggsave(filename = "C:/Users/LENOVO/OneDrive/Documentos/projeto mestrado/dados/testes_mantel/mantel_espacial.png",
+       height = 12,
+       width = 16)
