@@ -407,6 +407,7 @@ graficos_mantel_parcial <- purrr::map(
       theme_classic() +
       theme(axis.text = element_text(color = "black", size = 20),
             axis.title = element_text(color = "black", size = 20),
+            axis.line = element_line(color = "black", linewidth = 1),
             strip.text = element_text(color = "black", size = 20),
             strip.background = element_rect(color = "black", fill = "gray"))
 
