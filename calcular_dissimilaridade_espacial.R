@@ -371,7 +371,7 @@ df_unido |> as.data.frame()
 
 ### Ambientais ----
 
-purrr::map(
+graficos_mantel_parcial <- purrr::map(
   df_unido |>
     dplyr::pull(variavel) |>
     unique(),
@@ -412,3 +412,5 @@ purrr::map(
 
     },
   .progress = TRUE)
+
+graficos_mantel_parcial
