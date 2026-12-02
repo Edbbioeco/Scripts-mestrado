@@ -474,7 +474,7 @@ df_unido |>
   facet_wrap(~variavel, scale = "free_y") +
   labs(x = "Distância geográfica (m)
        ") +
-  geom_vline(xintercept = -Inf,
+  geom_hline(yintercept = -Inf,
              color = "black", linewidth = 1) +
   theme_classic() +
   theme(axis.text = element_text(color = "black", size = 20),
