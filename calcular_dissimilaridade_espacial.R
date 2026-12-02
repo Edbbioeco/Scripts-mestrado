@@ -388,6 +388,18 @@ purrr::map(
                   method = "lm",
                   linewidth = 1,
                   se = FALSE) +
+      geom_label(data = \(df){
+
+        df |>
+          dplyr::group_by(var) |>
+          dplyr::summarise(
+            Distância = Distância |> range() |> mean(),
+            `Dissimilaridade da composição` = `Dissimilaridade da composição` |> max(),
+            sts = sts |> dplyr::first(),
+            .groups = "drop")
+
+      },
+      size = 7) +
       facet_wrap(~var, scale = "free_x") +
       labs(y = paste0("Dissimilaridade da composição de ",
                       componente |> stringr::str_replace_all("_", " "))) +
