@@ -132,3 +132,11 @@ dados_uni_amb <- ls(pattern = "^unicidade_",
   dplyr::bind_cols(coord)
 
 dados_uni_amb
+
+## Criar fator d posição das coordenadas ----
+
+dados_uni_amb <- dados_uni_amb |>
+  dplyr::mutate(posicao = glmmTMB::numFactor(X, Y),
+                grupo = 1 |> factor())
+
+dados_uni_amb
