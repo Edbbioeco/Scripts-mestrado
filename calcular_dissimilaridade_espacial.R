@@ -399,7 +399,8 @@ purrr::map(
             .groups = "drop")
 
       },
-      size = 7) +
+      size = 7,
+      fill = "gray") +
       facet_wrap(~var, scale = "free_x") +
       labs(y = paste0("Dissimilaridade da composição de ",
                       componente |> stringr::str_replace_all("_", " "))) +
