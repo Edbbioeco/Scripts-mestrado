@@ -181,3 +181,23 @@ modelos_glm <- purrr::pmap(
                      dplyr::pull(nome))
 
 modelos_glm
+
+## Diagnóstico do modelo ----
+
+### Gráfico ----
+
+purrr::imap(
+  modelos_glm,
+  \(modelo, nome){
+
+    paste0("Diagnósico do modelo ", nome) |>
+      crayon::green() |>
+      message()
+
+    modelo |>
+      DHARMa::simulateResiduals(plot = TRUE) |>
+      DHARMa::testSpatialAutocorrelation(x = dados_uni_amb$X,
+                                         y = dados_uni_amb$Y)
+
+    },
+  .progress = TRUE)
