@@ -411,6 +411,10 @@ graficos_mantel_parcial <- purrr::map(
             strip.background = element_rect(color = "black", fill = "gray"))
 
     },
-  .progress = TRUE)
+  .progress = TRUE) |>
+  purrr::set_names(paste0("mantel_parcial_",
+                          df_unido |>
+                            dplyr::pull(variavel) |>
+                            unique()))
 
 graficos_mantel_parcial
