@@ -117,6 +117,7 @@ unicidade_rug
 
 coord <- parcelas_cent |>
   dplyr::filter(Trlh.Pr != "1-1") |>
+  sf::st_transform(crs = 31985) |>
   sf::st_coordinates() |>
   as.data.frame()
 
