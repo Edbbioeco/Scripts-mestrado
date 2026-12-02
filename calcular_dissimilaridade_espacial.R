@@ -318,3 +318,26 @@ vetores_df <- purrr::map_chr(
 vetores_df
 
 vetores_df |> dplyr::glimpse()
+
+## Criar dataframe unificado de significâncias ----
+
+df_significancias <- ls(pattern = "^df_mantel_") |>
+  mget(envir = globalenv()) |>
+  purrr::map2_dfr(
+    c("espacial", "ambiental"),
+    \(base, tipo){
+
+      base |>
+        dplyr::mutate(tipo = tipo)
+
+      },
+    .progress = TRUE) |>
+  dplyr::mutate(var = dplyr::case_when(
+
+    tipo == "espacial" ~ "geografica",
+    tipo == "ambiental" ~ variavel |> stringr::word(3)
+
+    ),
+                variavel = variavel |> stringr::word(1))
+
+df_significancias
