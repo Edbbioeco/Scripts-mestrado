@@ -437,3 +437,49 @@ purrr::imap(
 
     },
   .progress = TRUE)
+
+### Espaciais ----
+
+df_unido |>
+  dplyr::filter(tipo == "espacial") |>
+  dplyr::mutate(variavel = variavel |>
+                  stringr::str_replace_all("_", " ") |>
+                  stringr::str_replace("bray curtis", "bray-curtis") |>
+                  forcats::fct_relevel(c("variacao balanceada",
+                                         "gradiente de variacao",
+                                         "bray-curtis",
+                                         "substituicao",
+                                         "aninhamento",
+                                         "sorensen"))) |>
+  ggplot(aes(Distância, `Dissimilaridade da composição`, label = sts)) +
+  geom_point(size = 5) +
+  geom_smooth(data = . %>%
+                dplyr::filter(signficancia == "sim"),
+              method = "lm",
+              linewidth = 1,
+              se = FALSE) +
+  geom_label(data = \(df){
+
+    df |>
+      dplyr::group_by(variavel) |>
+      dplyr::summarise(
+        Distância = Distância |> range() |> mean(),
+        `Dissimilaridade da composição` = `Dissimilaridade da composição` |> max(),
+        sts = sts |> dplyr::first(),
+        .groups = "drop")
+
+  },
+  size = 7,
+  fill = "gray") +
+  facet_wrap(~variavel, scale = "free_y") +
+  labs(x = "Distância geográfica (m)
+       ") +
+  geom_vline(xintercept = -Inf,
+             color = "black", linewidth = 1) +
+  theme_classic() +
+  theme(axis.text = element_text(color = "black", size = 20),
+        axis.title = element_text(color = "black", size = 20),
+        axis.line = element_line(color = "black", linewidth = 1),
+        strip.text = element_text(color = "black", size = 20),
+        strip.background = element_rect(color = "black", fill = "gray",
+                                        linewidth = 2))
