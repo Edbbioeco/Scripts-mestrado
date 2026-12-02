@@ -366,3 +366,36 @@ df_unido <- vetores_df |>
                   ))
 
 df_unido |> as.data.frame()
+
+## Gráficos ----
+
+### Ambientais ----
+
+purrr::map(
+  df_unido |>
+    dplyr::pull(variavel) |>
+    unique(),
+  \(componente){
+
+    df_unido |>
+      dplyr::filter(tipo == "ambiental" &
+                      variavel == componente) |>
+      dplyr::mutate(var = var |> stringr::str_replace_all("_", " ")) |>
+      ggplot(aes(Distância, `Dissimilaridade da composição`, label = sts)) +
+      geom_point(size = 5) +
+      geom_smooth(data = . %>%
+                    dplyr::filter(signficancia == "sim"),
+                  method = "lm",
+                  linewidth = 1,
+                  se = FALSE) +
+      facet_wrap(~var, scale = "free_x") +
+      labs(y = paste0("Dissimilaridade da composição de ",
+                      componente |> stringr::str_replace_all("_", " "))) +
+      theme_classic() +
+      theme(axis.text = element_text(color = "black", size = 20),
+            axis.title = element_text(color = "black", size = 20),
+            strip.text = element_text(color = "black", size = 20),
+            strip.background = element_rect(color = "black", fill = "gray"))
+
+    },
+  .progress = TRUE)
