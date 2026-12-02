@@ -404,6 +404,8 @@ graficos_mantel_parcial <- purrr::map(
       facet_wrap(~var, scale = "free_x") +
       labs(y = paste0("Dissimilaridade da composição de ",
                       componente |> stringr::str_replace_all("_", " "))) +
+      geom_vline(xintercept = -Inf,
+                 color = "black", linewidth = 1) +
       theme_classic() +
       theme(axis.text = element_text(color = "black", size = 20),
             axis.title = element_text(color = "black", size = 20),
