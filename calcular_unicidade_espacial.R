@@ -121,3 +121,14 @@ coord <- parcelas_cent |>
   as.data.frame()
 
 coord
+
+## Unir os dados ----
+
+dados_uni_amb <- ls(pattern = "^unicidade_",
+   envir = globalenv()) |>
+  mget(envir = globalenv()) |>
+  dplyr::bind_cols() |>
+  dplyr::bind_cols(ambientais[c(2, 4, 6:8)]) |>
+  dplyr::bind_cols(coord)
+
+dados_uni_amb
