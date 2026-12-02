@@ -352,6 +352,17 @@ df_unido <- vetores_df |>
                       names_to = "var",
                       values_to = "Distância") |>
   dplyr::left_join(df_significancias,
-                   by = c("variavel", "var"))
+                   by = c("variavel", "var")) |>
+  dplyr::mutate(p = dplyr::case_when(p < 0.01 ~ "< 0.01",
+                                     .default = paste0("= ", p |> round(2))),
+                sts = purrr::map2(
+                  r,
+                  p,
+                  \(r, p){
 
-df_unido
+                    paste0("r = ", r |> round(2), ", p ", p)
+
+                    }
+                  ))
+
+df_unido |> as.data.frame()
