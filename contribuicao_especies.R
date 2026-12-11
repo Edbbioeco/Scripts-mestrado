@@ -6,6 +6,8 @@ library(tidyverse)
 
 library(adespatial)
 
+library(ggtext)
+
 # Dados ----
 
 ## Importar ----
