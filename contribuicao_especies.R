@@ -23,6 +23,7 @@ especies |> dplyr::glimpse()
 ## Tratar os dados ----
 
 especies_trat <- especies |>
+  dplyr::select(!dplyr::contains("natalensis")) |>
   tibble::column_to_rownames(var = especies[1] |> names())
 
 especies_trat
