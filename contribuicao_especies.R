@@ -20,6 +20,13 @@ especies |> dplyr::glimpse()
 
 # Contribuição das espécies ----
 
+## Tratar os dados ----
+
+especies_trat <- especies |>
+  tibble::column_to_rownames(var = especies[1] |> names())
+
+especies_trat
+
 ## Calcular contribuição ----
 
 adespatial::beta.div(especies_trat,
