@@ -43,7 +43,9 @@ contribuicao
 contribuicao_df <- contribuicao |>
   tibble::enframe(name = "Species",
                   value = "Species contribution to beta diversity") |>
+  dplyr::arrange(Species) |>
   dplyr::mutate(rotulo = list.files(path = "C:/Users/LENOVO/OneDrive/Documentos/projeto mestrado/dados/imagens_especies/",
-                                    pattern = ".jpeg|.JPG"))
+                                    pattern = ".jpeg|.JPG",
+                                    full.names = TRUE))
 
 contribuicao_df
