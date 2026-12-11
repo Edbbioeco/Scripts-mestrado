@@ -53,3 +53,15 @@ contribuicao_df <- contribuicao |>
                     forcats::fct_reorder(`Species contribution to beta diversity`)))
 
 contribuicao_df
+
+### Criar gráfico ----
+
+contribuicao_df |>
+  ggplot(aes(`Species contribution to beta diversity`, Species)) +
+  geom_col(color = "black", fill = "black") +
+  scale_y_discrete(labels = contribuicao_df |> dplyr::pull(rotulo)) +
+  theme_classic() +
+  theme(axis.text = element_text(size = 20, color = "black"),
+        axis.text.y = element_text(size = 20, color = "black", face = "italic"),
+        axis.title = element_text(size = 20, color = "black"),
+        axis.line = element_line(color = "black", linewidth = 1))
