@@ -29,6 +29,8 @@ especies_trat
 
 ## Calcular contribuição ----
 
-adespatial::beta.div(especies_trat,
-                     method = "hellinger",
-                     save.D = TRUE)
+contribuicao <- adespatial::beta.div(especies_trat,
+                                     method = "hellinger",
+                                     save.D = TRUE)$SCBD
+
+contribuicao
