@@ -63,6 +63,6 @@ contribuicao_df |>
   scale_y_discrete(labels = contribuicao_df |> dplyr::pull(rotulo)) +
   theme_classic() +
   theme(axis.text = element_text(size = 20, color = "black"),
-        axis.text.y = element_text(size = 20, color = "black", face = "italic"),
+        axis.text.y = ggtext::element_markdown(size = 20, color = "black"),
         axis.title = element_text(size = 20, color = "black"),
         axis.line = element_line(color = "black", linewidth = 1))
