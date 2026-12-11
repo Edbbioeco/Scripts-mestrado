@@ -34,3 +34,15 @@ contribuicao <- adespatial::beta.div(especies_trat,
                                      save.D = TRUE)$SCBD
 
 contribuicao
+
+## Gráfico ----
+
+### Criar o dataframe dos valores ----
+
+contribuicao_df <- contribuicao |>
+  tibble::enframe(name = "Species",
+                  value = "Species contribution to beta diversity") |>
+  dplyr::mutate(rotulo = list.files(path = "C:/Users/LENOVO/OneDrive/Documentos/projeto mestrado/dados/imagens_especies/",
+                                    pattern = ".jpeg|.JPG"))
+
+contribuicao_df
