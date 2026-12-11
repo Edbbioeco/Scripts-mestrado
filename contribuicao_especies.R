@@ -46,6 +46,10 @@ contribuicao_df <- contribuicao |>
   dplyr::arrange(Species) |>
   dplyr::mutate(rotulo = list.files(path = "C:/Users/LENOVO/OneDrive/Documentos/projeto mestrado/dados/imagens_especies/",
                                     pattern = ".jpeg|.JPG",
-                                    full.names = TRUE))
+                                    full.names = TRUE),
+                dplyr::across(
+                  .cols = dplyr::where(is.character),
+                  .fns = ~.x |>
+                    forcats::fct_reorder(`Species contribution to beta diversity`)))
 
 contribuicao_df
