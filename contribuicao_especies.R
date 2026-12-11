@@ -45,9 +45,9 @@ contribuicao_df <- contribuicao |>
                   value = "Species contribution to beta diversity") |>
   dplyr::arrange(Species) |>
   dplyr::mutate(imagem = list.files(path = "C:/Users/LENOVO/OneDrive/Documentos/projeto mestrado/dados/imagens_especies/",
-                                    pattern = ".jpeg|.JPG",
+                                    pattern = ".png",
                                     full.names = TRUE),
-                rotulo = stringr::str_glue("<img src='{imagem}' width='60'/><br><i>{Species}</i>"),
+                rotulo = stringr::str_glue("<i>{Species}</i><img src='{imagem}' width='60'/>"),
                 dplyr::across(
                   .cols = dplyr::where(is.character),
                   .fns = ~.x |>
