@@ -81,3 +81,11 @@ coefi_gini <- especies_trat |>
                    .by = Species)
 
 coefi_gini
+
+### Unir os dados ----
+
+contribuicao_df <- contribuicao_df |>
+  dplyr::left_join(coefi_gini,
+                   by = "Species")
+
+contribuicao_df
