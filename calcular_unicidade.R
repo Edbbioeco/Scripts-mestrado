@@ -438,7 +438,7 @@ vars_sig_glm <- purrr::imap_dfr(
   .progress = TRUE) |>
   dplyr::filter(abs(`z value`) >= 1.96) |>
   dplyr::mutate(significativo = "sim") |>
-  dplyr::select(modelo, significativo) |>
+  dplyr::select(modelo, significativo, R2) |>
   tidyr::separate(col = 1,
                   into = c("tipo", "preditor"),
                   sep = "-")
