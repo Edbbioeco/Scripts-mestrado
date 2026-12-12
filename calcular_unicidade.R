@@ -224,7 +224,7 @@ vars_sig_lm <- purrr::imap_dfr(
                       summary() |>
                       broom::tidy() |>
                       dplyr::slice(2) |>
-                      dplyr::pull("statistic"),
+                      dplyr::pull("p.value"),
                     R2 = modelo |>
                       performance::r2() |>
                       purrr::pluck(2),
