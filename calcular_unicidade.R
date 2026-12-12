@@ -72,6 +72,7 @@ unicidade_bray
 #### Hellinger ----
 
 unicidade_hell <- especies |>
+  dplyr::select(!dplyr::contains("natalensis")) |>
   tibble::column_to_rownames(var = "Unidade Amostral") |>
   vegan::decostand(method = "hellinger") |>
   betapart::beta.pair.abund() |>
