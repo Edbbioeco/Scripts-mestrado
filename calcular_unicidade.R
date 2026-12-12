@@ -61,6 +61,7 @@ source("https://raw.githubusercontent.com/Edbbioeco/Scripts-mestrado/main/ruggie
 #### Bray-Curtis ----
 
 unicidade_bray <- especies |>
+  dplyr::select(!dplyr::contains("natalensis")) |>
   tibble::column_to_rownames(var = "Unidade Amostral") |>
   betapart::beta.pair.abund() |>
   purrr::pluck("beta.bray") |>
