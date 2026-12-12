@@ -84,6 +84,7 @@ unicidade_hell
 #### Ruggiero ----
 
 unicade_rug <- especies |>
+  dplyr::select(!dplyr::contains("natalensis")) |>
   tibble::column_to_rownames(var = "Unidade Amostral") |>
   beta_rlb_ab() |>
   uniqueness()
