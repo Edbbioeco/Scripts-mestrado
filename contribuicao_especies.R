@@ -89,3 +89,15 @@ contribuicao_df <- contribuicao_df |>
                    by = "Species")
 
 contribuicao_df
+
+### Gráfico ----
+
+contribuicao_df |>
+  ggplot(aes(gini, `Species contribution to beta diversity`)) +
+  geom_point(size = 5) +
+  labs(x = "Gini's Coefficient") +
+  theme_classic() +
+  theme(axis.text = element_text(size = 20, color = "black"),
+        axis.text.y = ggtext::element_markdown(size = 20, color = "black"),
+        axis.title = element_text(size = 20, color = "black"),
+        axis.line = element_line(color = "black", linewidth = 1))
