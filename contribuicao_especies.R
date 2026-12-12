@@ -8,6 +8,8 @@ library(adespatial)
 
 library(ggtext)
 
+library(ineq)
+
 # Dados ----
 
 ## Importar ----
