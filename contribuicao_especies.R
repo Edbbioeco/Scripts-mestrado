@@ -68,3 +68,16 @@ contribuicao_df |>
         axis.text.y = ggtext::element_markdown(size = 20, color = "black"),
         axis.title = element_text(size = 20, color = "black"),
         axis.line = element_line(color = "black", linewidth = 1))
+
+## Relação abundância x contribuição ----
+
+### Coeficiente de Gini ----
+
+coefi_gini <- especies_trat |>
+  tidyr::pivot_longer(cols = dplyr::everything(),
+                      names_to = "Species",
+                      values_to = "Abundance") |>
+  dplyr::summarise(gini = Abundance |> ineq::Gini(),
+                   .by = Species)
+
+coefi_gini
