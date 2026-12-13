@@ -189,6 +189,12 @@ purrr::map(
   modelos,
   \(modelo) modelo |> summary())
 
+## Extrair efeitos marginais ----
+
+purrr::map(
+  modelos,
+  \(modelo) modelo |> marginaleffects::avg_comparisons())
+
 ## Tabela das estatísticas ----
 
 ### Extrair estatísticas ----
