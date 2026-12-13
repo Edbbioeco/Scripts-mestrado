@@ -10,6 +10,8 @@ library(performance)
 
 library(broom)
 
+library(marginaleffects)
+
 library(flextable)
 
 library(reshape2)
