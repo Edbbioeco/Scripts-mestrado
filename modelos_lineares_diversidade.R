@@ -101,47 +101,21 @@ matriz_comp
 
 ### Matrizes ambientais ----
 
-matriz_dossel <- ambientais |>
-  dplyr::select(`Abertura do dossel`) |>
-  vegan::vegdist(method = "euclidean") |>
-  as.numeric()
+matrizes_amb <- purrr::map(
+  ambientais[c(2, 4, 6:8)] |> names(),
+  \(var){
 
-matriz_dossel
+    ambientais |>
+      dplyr::select(var) |>
+      vegan::vegdist(method = "euclidean") |>
+      as.numeric()
 
-matriz_serrapilheira <- ambientais |>
-  dplyr::select(`Altura da serrapilheira`) |>
-  vegan::vegdist(method = "euclidean") |>
-  as.numeric()
+    },
+  .progress = TRUE) |>
+  purrr::set_names(ambientais[c(2, 4, 6:8)] |> names()) |>
+  dplyr::bind_rows()
 
-matriz_serrapilheira
-
-matriz_distancia <- ambientais |>
-  dplyr::select(`Distância dos corpos hídricos`) |>
-  vegan::vegdist(method = "euclidean") |>
-  as.numeric()
-
-matriz_distancia
-
-matriz_temperatura <- ambientais |>
-  dplyr::select(Temperatura) |>
-  vegan::vegdist(method = "euclidean") |>
-  as.numeric()
-
-matriz_temperatura
-
-matriz_borda <- ambientais |>
-  dplyr::select(`Distância da Borda`) |>
-  vegan::vegdist(method = "euclidean") |>
-  as.numeric()
-
-matriz_borda
-
-matriz_altitude <- ambientais |>
-  dplyr::select(Altitude) |>
-  vegan::vegdist(method = "euclidean") |>
-  as.numeric()
-
-matriz_altitude
+matrizes_amb
 
 ### Criando o dataframe ----
 
