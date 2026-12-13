@@ -155,6 +155,8 @@ modelos <- purrr::map(
 
 modelos
 
+## Avaliar os pressupostos dos modelos ----
+
 purrr::imap(
   modelos,
   \(modelo, var){
