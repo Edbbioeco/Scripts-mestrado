@@ -183,6 +183,12 @@ purrr::imap(
     },
   .progress = TRUE)
 
+## Extrair estatísticas dos modelos ----
+
+purrr::map(
+  modelos,
+  \(modelo) modelo |> summary())
+
 resultados_modelos <- purrr::map_dfr(
   modelos,
   \(modelo){
