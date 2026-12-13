@@ -125,12 +125,8 @@ matrizes_amb
 
 ### Criando o dataframe ----
 
-df_beta <- tibble::tibble(Composition = matriz_comp,
-                          `Canopy openness` = matriz_dossel,
-                          `Leaf-litter depth` = matriz_serrapilheira,
-                          `Water stream distance` = matriz_distancia,
-                          `Edge distance` = matriz_borda,
-                          `Elevation` = matriz_altitude)
+df_beta <- dplyr::bind_cols(matriz_comp,
+                            matrizes_amb)
 
 df_beta
 
