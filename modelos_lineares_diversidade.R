@@ -95,7 +95,9 @@ matriz_comp <- especies |>
   tibble::column_to_rownames(var = "Unidade Amostral") |>
   vegan::decostand(method = "hellinger") |>
   vegan::vegdist() |>
-  as.numeric()
+  as.numeric() |>
+  tibble::tibble() |>
+  dplyr::rename("Composition" = 1)
 
 matriz_comp
 
