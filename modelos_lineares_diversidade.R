@@ -155,39 +155,30 @@ modelos <- purrr::map(
 
 modelos
 
-purrr::map2(c(3, 5, 7:9), modelos, \(id, modelo){
+purrr::imap(
+  modelos,
+  \(modelo, var){
 
-  nome <- df_alfa[id] |> names()
+    paste0("pressupostos do modelo de: ",
+           var) |>
+      crayon::green() |>
+      message()
 
-  paste0("Criando o modelo para: ",
-         nome) |>
-    crayon::green() |>
-    message()
+    modelo |>
+      performance::check_heteroscedasticity() |>
+      print()
 
-  nome <- df_alfa[, id] |>
-    names() |>
-    stringr::word(1)
+    modelo |>
+      performance::check_normality() |>
+      print()
 
-  paste0("pressupostos do modelo de: ",
-         nome) |>
-    crayon::green() |>
-    message()
+    modelo |>
+      performance::check_model(check = c("vif",
+                                         "qq",
+                                         "normality",
+                                         "homogeneity"))
 
-  modelo |>
-    performance::check_heteroscedasticity() |>
-    print()
-
-  modelo |>
-    performance::check_normality() |>
-    print()
-
-  modelo |>
-    performance::check_model(check = c("vif",
-                                       "qq",
-                                       "normality",
-                                       "homogeneity"))
-
-  },
+    },
   .progress = TRUE)
 
 resultados_modelos <- purrr::map_dfr(
