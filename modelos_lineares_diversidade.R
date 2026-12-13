@@ -55,6 +55,7 @@ ambientais |> dplyr::glimpse()
 ### ìndices de diversidade ----
 
 div_alfa <- especies |>
+  dplyr::select(!dplyr::contains("natalensis")) |>
   tibble::column_to_rownames(var = "Unidade Amostral") |>
   vegan::renyi(scales = 1, hill = TRUE) |>
   dplyr::as_data_frame() |>
