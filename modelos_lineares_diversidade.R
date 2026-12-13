@@ -139,7 +139,7 @@ df_beta |> dplyr::glimpse()
 df_alfa[, c(3, 5, 7:9)] |>
   cor(method = "spearman")
 
-## Múltiplos modelos ----
+## Criar múltiplos modelos ----
 
 modelos <- purrr::map(
   c(3, 5, 7:9),
