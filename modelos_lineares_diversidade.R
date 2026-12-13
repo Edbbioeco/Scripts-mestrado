@@ -437,9 +437,11 @@ modelo_beta |> marginaleffects::avg_comparisons()
 ### Dataframe ----
 
 df_sts <- modelo_beta |>
-  summary() %>%
-  .$coefficients  %>%
-  .$cond
+  summary() |>
+  purrr::pluck("coefficients") |>
+  purrr::pluck("cond")
+
+df_sts
 
 nomes_var <- df_sts |> rownames()
 
