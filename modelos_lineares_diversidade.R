@@ -161,7 +161,7 @@ purrr::imap(
 
     paste0("pressupostos do modelo de: ",
            var) |>
-      crayon::green() |>
+      crayon::yellow() |>
       message()
 
     modelo |>
