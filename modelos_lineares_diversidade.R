@@ -114,7 +114,11 @@ matrizes_amb <- purrr::map(
 
     },
   .progress = TRUE) |>
-  purrr::set_names(ambientais[c(2, 4, 6:8)] |> names()) |>
+  purrr::set_names(c("Canopy openness",
+                     "Leaf-litter depth",
+                     "Water stream distance",
+                     "Edge distance",
+                     "Elevation")) |>
   dplyr::bind_rows()
 
 matrizes_amb
