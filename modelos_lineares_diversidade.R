@@ -326,8 +326,7 @@ df_alfa |>
         strip.background = element_rect(color = "black", linewidth = 1),
         legend.position = "none",
         title = element_text(color = "black", size = 15),
-        panel.background = element_rect(color = "black", linewidth = 1)) +
-  ggview::canvas(height = 10, width = 12)
+        panel.background = element_rect(color = "black", linewidth = 1))
 
 ggsave(filename = "C:/Users/LENOVO/OneDrive/Documentos/projeto mestrado/dados/grafico_pontos_q1.png",
        height = 10, width = 12)
