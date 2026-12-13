@@ -189,6 +189,10 @@ purrr::map(
   modelos,
   \(modelo) modelo |> summary())
 
+## Tabela das estatísticas ----
+
+### Extrair estatísticas ----
+
 resultados_modelos <- purrr::map_dfr(
   modelos,
   \(modelo){
@@ -238,8 +242,6 @@ resultados_modelos <- purrr::map_dfr(
       "Water stream distance")))
 
 resultados_modelos
-
-## Tabela das estatísticas ----
 
 ### Estatísticas críticas ----
 
