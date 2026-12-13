@@ -428,6 +428,10 @@ r2_beta <- modelo_beta |> performance::r2_ferrari() |>
 
 r2_beta
 
+## Efeito marginais ----
+
+modelo_beta |> marginaleffects::avg_comparisons()
+
 ## Tabela das estatísticas ----
 
 ### Dataframe ----
