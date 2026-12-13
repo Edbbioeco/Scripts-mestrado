@@ -12,8 +12,6 @@ library(broom)
 
 library(flextable)
 
-library(ggview)
-
 library(reshape2)
 
 library(betapart)
