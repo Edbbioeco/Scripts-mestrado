@@ -6,6 +6,8 @@ library(tidyverse)
 
 library(vegan)
 
+library(janitor)
+
 library(performance)
 
 library(broom)
@@ -23,8 +25,6 @@ library(viridis)
 library(glmmTMB)
 
 library(DHARMa)
-
-library(janitor)
 
 # Dados ----
 
