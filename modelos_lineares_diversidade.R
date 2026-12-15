@@ -699,6 +699,18 @@ tabelas_sts_unicidade <- purrr::imap_dfr(
 
 tabelas_sts_unicidade
 
+### Tabela flextable ----
+
+tabela_unicidade_flex <- tabelas_sts_unicidade |>
+  flextable::flextable() |>
+  flextable::align(align = "center", part = "all") |>
+  flextable::width(j = 1, width = 1.5) |>
+  flextable::width(j = 2, width = 1.5) |>
+  flextable::fontsize(size = 12, part = "all") |>
+  flextable::bg(part = "all", bg = "white")
+
+tabela_unicidade_flex
+
 # Gráficos com as estatísticas ----
 
 ## Estatísticas com os valores de referências e traduzidas ----
