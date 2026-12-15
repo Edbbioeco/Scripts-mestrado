@@ -643,6 +643,19 @@ purrr::imap_dfr(
     },
   .progress = TRUE)
 
+## Efeitos marginais ----
+
+purrr::imap_dfr(
+  modelos_glm_unicidade,
+  \(modelo, var){
+
+    modelo |>
+      marginaleffects::avg_comparisons() |>
+      dplyr::mutate(term = var)
+
+    },
+  .progress = TRUE)
+
 # Gráficos com as estatísticas ----
 
 ## Estatísticas com os valores de referências e traduzidas ----
