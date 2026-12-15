@@ -611,6 +611,17 @@ modelos_glm_unicidade <- modelos <- purrr::map(
 
 modelos_glm_unicidade
 
+## Pressupostos dos modelos ----
+
+purrr::imap(
+  modelos_glm_unicidade,
+  \(modelo, var){
+
+    modelo |> DHARMa::simulateResiduals(plot = TRUE)
+
+    },
+  .progress = TRUE)
+
 # Gráficos com as estatísticas ----
 
 ## Estatísticas com os valores de referências e traduzidas ----
