@@ -716,6 +716,16 @@ tabela_unicidade_flex
 tabela_unicidade_flex |>
   flextable::save_as_docx(path = "C:/Users/LENOVO/OneDrive/Documentos/projeto mestrado/dados/tabela_sts_unicidade.docx")
 
+## Gráfico ----
+
+### Identificar os preditores significativos ----
+
+preditores_unicidade <- tabelas_sts_unicidade |>
+  dplyr::filter(abs(z) > 1.96) |>
+  dplyr::pull(Predictor)
+
+preditores_unicidade
+
 # Gráficos com as estatísticas ----
 
 ## Estatísticas com os valores de referências e traduzidas ----
