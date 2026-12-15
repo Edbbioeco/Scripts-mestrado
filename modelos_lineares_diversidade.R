@@ -590,6 +590,27 @@ df_alfa
 
 df_alfa |> dplyr::glimpse()
 
+## Criar modelos ----
+
+modelos_glm_unicidade <- modelos <- purrr::map(
+  df_alfa[c(3, 5, 7:9)] |>
+    janitor::clean_names() |>
+    names(),
+  \(var){
+
+    formula <- paste0("uniqueness ~ ", var) |>
+      as.formula()
+
+    glmmTMB::glmmTMB(formula,
+                     data = df_alfa |> janitor::clean_names(),
+                     family = beta_family)
+
+  },
+  .progress = TRUE) |>
+  purrr::set_names(df_alfa[c(3, 5, 7:9)] |> names())
+
+modelos_glm_unicidade
+
 # Gráficos com as estatísticas ----
 
 ## Estatísticas com os valores de referências e traduzidas ----
