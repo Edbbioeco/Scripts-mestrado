@@ -146,12 +146,17 @@ df_alfa[, c(3, 5, 7:9)] |>
 ## Criar múltiplos modelos ----
 
 modelos <- purrr::map(
-  c(3, 5, 7:9),
-  \(id){
+  df_alfa[c(3, 5, 7:9)] |>
+    janitor::clean_names() |>
+    names(),
+  \(var){
 
-    lm(`Q = 1` ~ .,
+    formula <- paste0("q_1 ~ ", var) |>
+      as.formula()
+
+    lm(formula,
        data = df_alfa |>
-         dplyr::select(2, id))
+         janitor::clean_names())
 
     },
   .progress = TRUE) |>
