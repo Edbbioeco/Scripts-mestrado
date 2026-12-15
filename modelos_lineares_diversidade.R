@@ -713,6 +713,9 @@ tabela_unicidade_flex <- tabelas_sts_unicidade |>
 
 tabela_unicidade_flex
 
+tabela_unicidade_flex |>
+  flextable::save_as_docx(path = "C:/Users/LENOVO/OneDrive/Documentos/projeto mestrado/dados/tabela_sts_unicidade.docx")
+
 # Gráficos com as estatísticas ----
 
 ## Estatísticas com os valores de referências e traduzidas ----
