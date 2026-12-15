@@ -573,7 +573,7 @@ unicidade <- especies |>
   dplyr::select(!dplyr::contains("natalensis")) |>
   tibble::column_to_rownames(var = "Unidade Amostral") |>
   betapart::beta.pair.abund() |>
-  purrr::pluck("beta.BRAY") |>
+  purrr::pluck("beta.bray") |>
   uniqueness()
 
 unicidade
