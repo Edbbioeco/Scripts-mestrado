@@ -622,6 +622,27 @@ purrr::imap(
     },
   .progress = TRUE)
 
+## Estatísticas dos modelos ----
+
+purrr::imap_dfr(
+  modelos_glm_unicidade,
+  \(modelo, var){
+
+    modelo |>
+      summary() |>
+      purrr::pluck("coefficients") |>
+      purrr::pluck("cond") |>
+      tibble::as.tibble() |>
+      dplyr::mutate(Preditor = var, .before = 1) |>
+      dplyr::mutate(pseudo_R2 = modelo |>
+                      performance::r2_ferrari() |>
+                      purrr::pluck(1)) |>
+      dplyr::group_by(Preditor) |>
+      dplyr::slice_tail()
+
+    },
+  .progress = TRUE)
+
 # Gráficos com as estatísticas ----
 
 ## Estatísticas com os valores de referências e traduzidas ----
