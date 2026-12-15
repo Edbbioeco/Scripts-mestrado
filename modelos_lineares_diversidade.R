@@ -561,6 +561,19 @@ df_beta |>
 
 ggsave(filename = "C:/Users/LENOVO/OneDrive/Documentos/projeto mestrado/dados/grafico_pontos_beta.png", height = 10, width = 12)
 
+# Modelos lineares diversidade beta - Unicidade ----
+
+## Calcular unicidade ----
+
+unicidade <- especies |>
+  dplyr::select(!dplyr::contains("natalensis")) |>
+  tibble::column_to_rownames(var = "Unidade Amostral") |>
+  betapart::beta.pair.abund() |>
+  purrr::pluck("beta.BRAY") |>
+  uniqueness()
+
+unicidade
+
 # Gráficos com as estatísticas ----
 
 ## Estatísticas com os valores de referências e traduzidas ----
