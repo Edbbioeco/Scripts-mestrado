@@ -683,7 +683,8 @@ tabelas_sts_unicidade <- purrr::imap_dfr(
                     ),
                     `pseudo-R²` = modelo |>
                       performance::r2_ferrari() |>
-                      purrr::pluck(1)) |>
+                      purrr::pluck(1) |>
+                      round(2)) |>
       dplyr::group_by(Predictor) |>
       dplyr::slice_tail() |>
       dplyr::rename("β1" = Estimate,
