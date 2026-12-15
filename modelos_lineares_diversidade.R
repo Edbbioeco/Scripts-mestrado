@@ -574,7 +574,9 @@ unicidade <- especies |>
   tibble::column_to_rownames(var = "Unidade Amostral") |>
   betapart::beta.pair.abund() |>
   purrr::pluck("beta.bray") |>
-  uniqueness()
+  uniqueness() |>
+  tibble::enframe(name = "Unidade Amostral",
+                  value = "Uniqueness")
 
 unicidade
 
