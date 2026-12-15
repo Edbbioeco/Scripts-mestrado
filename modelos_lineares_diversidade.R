@@ -726,6 +726,41 @@ preditores_unicidade <- tabelas_sts_unicidade |>
 
 preditores_unicidade
 
+### Criar gráfico ----
+
+df_alfa |>
+  tidyr::pivot_longer(cols = c(3, 5, 7:9),
+                      names_to = "Preditor",
+                      values_to = "Valor Preditor") |>
+  dplyr::mutate(Preditor = Preditor |>
+                  forcats::fct_relevel(c("Leaf-litter depth",
+                                         "Canopy openness",
+                                         "Edge distance",
+                                         "Elevation",
+                                         "Water stream distance"))) |>
+  ggplot(aes(`Valor Preditor`, Uniqueness)) +
+  geom_point(color = "black",
+             size = 3.5,
+             stroke = 1) +
+  facet_wrap(~Preditor, scales = "free_x") +
+  geom_smooth(data = . %>%
+                dplyr::filter(Preditor %in% preditores_unicidade),
+              method = "lm",
+              se = FALSE) +
+  labs(x = "Predictor value") +
+  theme_bw() +
+  theme(axis.text = element_text(color = "black", size = 15),
+        axis.title = element_text(color = "black", size = 15),
+        axis.title.y = ggtext::element_markdown(color = "black", size = 15),
+        panel.border = element_rect(color = "black", linewidth = 1),
+        panel.grid = element_line(color = "gray60"),
+        panel.grid.minor = element_blank(),
+        strip.text = element_text(color = "black", size = 20),
+        strip.background = element_rect(color = "black", linewidth = 1),
+        legend.position = "none",
+        title = element_text(color = "black", size = 15),
+        panel.background = element_rect(color = "black", linewidth = 1))
+
 # Gráficos com as estatísticas ----
 
 ## Estatísticas com os valores de referências e traduzidas ----
