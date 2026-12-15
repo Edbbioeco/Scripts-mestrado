@@ -761,6 +761,9 @@ df_alfa |>
         title = element_text(color = "black", size = 15),
         panel.background = element_rect(color = "black", linewidth = 1))
 
+ggsave(filename = "C:/Users/LENOVO/OneDrive/Documentos/projeto mestrado/dados/grafico_pontos_unicidade.png",
+       height = 10, width = 12)
+
 # Gráficos com as estatísticas ----
 
 ## Estatísticas com os valores de referências e traduzidas ----
