@@ -563,6 +563,10 @@ ggsave(filename = "C:/Users/LENOVO/OneDrive/Documentos/projeto mestrado/dados/gr
 
 # Modelos lineares diversidade beta - Unicidade ----
 
+## Impportar funções ----
+
+source("https://raw.githubusercontent.com/Edbbioeco/Scripts-mestrado/main/ruggiero_indices.R")
+
 ## Calcular unicidade ----
 
 unicidade <- especies |>
