@@ -580,6 +580,16 @@ unicidade <- especies |>
 
 unicidade
 
+## Unir aos dados das variáveiss ambientais ----
+
+df_alfa <- df_alfa |>
+  dplyr::left_join(unicidade,
+                   by = "Unidade Amostral")
+
+df_alfa
+
+df_alfa |> dplyr::glimpse()
+
 # Gráficos com as estatísticas ----
 
 ## Estatísticas com os valores de referências e traduzidas ----
