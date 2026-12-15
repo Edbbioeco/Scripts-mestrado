@@ -24,6 +24,8 @@ library(glmmTMB)
 
 library(DHARMa)
 
+library(janitor)
+
 # Dados ----
 
 ## Abundância de espécies ----
