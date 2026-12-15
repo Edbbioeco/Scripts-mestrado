@@ -656,6 +656,49 @@ purrr::imap_dfr(
     },
   .progress = TRUE)
 
+## Tabela das estatísticas ----
+
+### Criar dataframe ----
+
+tabelas_sts_unicidade <- purrr::imap_dfr(
+  modelos_glm_unicidade,
+  \(modelo, var){
+
+    modelo |>
+      summary() |>
+      purrr::pluck("coefficients") |>
+      purrr::pluck("cond") |>
+      tibble::as.tibble() |>
+      dplyr::mutate(Predictor = var, .before = 1) |>
+      dplyr::mutate(Estimate = Estimate |> round(4),
+                    `Std. Error` = `Std. Error` |> round(4),
+                    `z value` = `z value` |> round(2),
+                    `Pr(>|z|)` = dplyr::case_when(
+
+                      `Pr(>|z|)` < 0.01 ~ "< 0.01",
+                      .default = `Pr(>|z|)` |>
+                        round(3) |>
+                        as.character()
+
+                    ),
+                    `pseudo-R²` = modelo |>
+                      performance::r2_ferrari() |>
+                      purrr::pluck(1)) |>
+      dplyr::group_by(Predictor) |>
+      dplyr::slice_tail() |>
+      dplyr::rename("β1" = Estimate,
+                    "EP" = `Std. Error`,
+                    "z" = `z value`,
+                    "p" = `Pr(>|z|)`) |>
+      tidyr::unite(β1:EP,
+                   sep = " ± ",
+                   col = "β1 ± EP")
+
+    },
+  .progress = TRUE)
+
+tabelas_sts_unicidade
+
 # Gráficos com as estatísticas ----
 
 ## Estatísticas com os valores de referências e traduzidas ----
