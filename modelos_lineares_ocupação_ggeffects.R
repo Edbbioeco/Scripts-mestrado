@@ -106,7 +106,8 @@ modelos_pristimantis <- purrr::map(c(5, 7, 9:11), \(id){
                 data = df_ocupacao[, c(2, id, 8)],
                 family = poisson(link = "log"))
 
-  })
+  },
+  .progress = TRUE)
 
 modelos_pristimantis
 
