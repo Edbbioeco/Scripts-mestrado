@@ -145,13 +145,9 @@ purrr::imap(
 
 ### Data frame das estat´siticas ----
 
-resultados_pristimantis <- map2_dfr(
-  c(5, 7, 9:11),
+resultados_pristimantis <- purrr::imap_dfr(
   modelos_pristimantis,
-  \(id, modelo){
-
-  nome <- df_ocupacao[, id] |>
-    names()
+  \(modelo, nome){
 
   r2 <- modelo |>
     performance::r2_mcfadden() |>
@@ -169,7 +165,9 @@ resultados_pristimantis <- map2_dfr(
                   Model = nome,
                   p = dplyr::if_else(p < 0.01,
                                      "< 0.01",
-                                     p |> round(2) |> as.character())) |>
+                                     p |>
+                                       round(2) |>
+                                       as.character())) |>
     dplyr::relocate(c(Species, Model), .before = Predictor)
 
   },
