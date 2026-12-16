@@ -98,6 +98,8 @@ df_ocupacao |>
 
 ## Pristimantis ramagii ----
 
+### Criar modelos ----
+
 modelos_pristimantis <- purrr::map(
   df_ocupacao[c(5, 7, 9:11)] |>
     janitor::clean_names() |>
