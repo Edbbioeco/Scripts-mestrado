@@ -98,13 +98,20 @@ df_ocupacao |>
 
 ## Pristimantis ramagii ----
 
-modelos_pristimantis <- purrr::map(c(5, 7, 9:11), \(id){
+modelos_pristimantis <- purrr::map(
+  df_ocupacao[c(5, 7, 9:11)] |>
+    janitor::clean_names() |>
+    names(),
+  \(var){
 
-  modelo <- glm(`Pristimantis ramagii` ~ .,
-                data = df_ocupacao[, c(2, id, 8)],
-                family = poisson(link = "log"))
+    formula <- paste0("pristimantis_ramagii ~ ", var, " + temperature") |>
+      as.formula()
 
-  },
+    modelo <- glm(formula,
+                  data = df_ocupacao |> janitor::clean_names(),
+                  family = poisson(link = "log"))
+
+    },
   .progress = TRUE)
 
 modelos_pristimantis
