@@ -143,6 +143,8 @@ purrr::imap(
   },
   .progress = TRUE)
 
+### Data frame das estat´siticas ----
+
 resultados_pristimantis <- map2_dfr(
   c(5, 7, 9:11),
   modelos_pristimantis,
