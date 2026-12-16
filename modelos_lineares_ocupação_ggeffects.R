@@ -121,39 +121,27 @@ modelos_pristimantis
 
 ### Pressupostos dos modelos ----
 
-purrr::map2(c(5, 7, 9:11), modelos_pristimantis, \(id, modelo){
+purrr::imap(
+  modelos_pristimantis,
+  \(modelo, nome){
 
-  nome <- df_ocupacao[, id] |> names()
+    paste0("pressupostos do modelo de Pristimantis para: ",
+           nome) |>
+      crayon::green() |>
+      message()
 
-  paste0("Criando o modelo de Pristimantis para: ",
-         nome) |>
-    crayon::green() |>
-    message()
-
-  nome <- df_ocupacao[, id] |>
-    names() |>
-    stringr::word(1)
-
-  paste0("pressupostos do modelo de Pristimantis para: ",
-         nome) |>
-    crayon::green() |>
-    message()
+    modelo |>
+      DHARMa::simulateResiduals(plot = TRUE) |>
+      print()
 
   modelo |>
-    DHARMa::simulateResiduals(plot = TRUE) |>
-    print()
-
-  r2 <- modelo |>
     performance::r2_mcfadden() |>
     as.numeric() |>
-    round(2)
+    round(2) |>
+    print()
 
-  paste0("pseudo-R²: ",
-         r2) |>
-    crayon::green() |>
-    message()
-
-  })
+  },
+  .progress = TRUE)
 
 resultados_pristimantis <- map2_dfr(
   c(5, 7, 9:11),
