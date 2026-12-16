@@ -118,6 +118,8 @@ modelos_pristimantis <- purrr::map(
 
 modelos_pristimantis
 
+### Pressupostos dos modelos ----
+
 purrr::map2(c(5, 7, 9:11), modelos_pristimantis, \(id, modelo){
 
   nome <- df_ocupacao[, id] |> names()
