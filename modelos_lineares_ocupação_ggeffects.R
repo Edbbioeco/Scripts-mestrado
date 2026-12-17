@@ -283,6 +283,8 @@ modelos_rhinella <- purrr::map(
 
 modelos_rhinella
 
+### Pressupostos dos modelos ----
+
 purrr::map2(c(5, 7, 9:11), modelos_rhinella, \(id, modelo){
 
   nome <- df_ocupacao[, id] |> names()
