@@ -417,6 +417,28 @@ sts_df_flex_destacado
 sts_df_flex |>
   flextable::save_as_docx(path = "C:/Users/LENOVO/OneDrive/Documentos/projeto mestrado/dados/tabela_estatisticas_modelos_ocupacao.docx")
 
+## Efeitos marginais ----
+
+ls(pattern = "^modelos_") |>
+  mget(envir = globalenv()) |>
+  purrr::imap_dfr(
+    \(modelos, nome){
+
+      purrr::map_dfr(
+        modelos,
+        \(modelo, nome){
+
+          modelo |> marginaleffects::avg_comparisons() |>
+            as.data.frame()
+
+          }
+        ) |>
+        dplyr::mutate(Modelo = nome,
+                      .before = 1)
+
+      },
+    .progress = TRUE)
+
 # Gráficos ----
 
 ## Preditores significativos para cada espécie ----
