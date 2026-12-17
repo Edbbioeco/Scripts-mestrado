@@ -20,6 +20,8 @@ library(ftExtra)
 
 library(flextable)
 
+library(marginaleffects)
+
 library(ggeffects)
 
 library(ggtext)
