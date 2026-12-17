@@ -177,6 +177,8 @@ resultados_pristimantis
 
 ## Adenomera Hylaedactyla ----
 
+### Crir modelos ----
+
 modelos_adenomera <- purrr::map(c(5, 7, 9:11), \(id){
 
   modelo <- glm(`Adenomera aff. hylaedactyla` ~ .,
