@@ -421,29 +421,27 @@ sts_df_flex |>
 
 ## Preditores significativos para cada espécie ----
 
-prediotores_pristimantis <- sts_df |>
-  dplyr::filter(Species == "Pristimantis ramagii" &
-                  abs(z) > 1.96 &
-                  Predictor != "Temperature") |>
-  dplyr::pull(Predictor)
+preditores_sig <- purrr::map(
+  sts_df |>
+    tidyr::drop_na() |>
+    dplyr::pull(Species) |>
+    unique(),
+  \(sps){
 
-prediotores_pristimantis
+    sts_df |>
+      dplyr::filter(Species == sps &
+                      abs(z) > 1.96 &
+                      Predictor != "Temperature") |>
+      dplyr::pull(Predictor)
 
-prediotores_adenomera <- sts_df |>
-  dplyr::filter(Species == "Adenomera aff. hylaedactyla" &
-                  abs(z) > 1.96 &
-                  Predictor != "Temperature") |>
-  dplyr::pull(Predictor)
+    },
+  .progress = TRUE) |>
+  purrr::set_names(sts_df |>
+                     tidyr::drop_na() |>
+                     dplyr::pull(Species) |>
+                     unique())
 
-prediotores_adenomera
-
-prediotores_rhinella <- sts_df |>
-  dplyr::filter(Species == "Rhinella gr. margaritifera" &
-                  abs(z) > 1.96 &
-                  Predictor != "Temperature") |>
-  dplyr::pull(Predictor)
-
-prediotores_rhinella
+preditores_sig
 
 ## Linhas de tendência ----
 
