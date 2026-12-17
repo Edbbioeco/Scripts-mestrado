@@ -313,32 +313,28 @@ purrr::imap(
 
 ### Criar dataframe dos resultados ----
 
-resultados_rhinella <- map2_dfr(
-  c(5, 7, 9:11),
+resultados_rhinella <- purrr::imap_dfr(
   modelos_rhinella,
-  \(id, modelo){
+  \(modelo, nome){
 
-  nome <- df_ocupacao[, id] |>
-    names()
+    r2 <- modelo |>
+      performance::r2_mcfadden() |>
+      as.numeric() |>
+      round(2)
 
-  r2 <- modelo |>
-    performance::r2_mcfadden() |>
-    as.numeric() |>
-    round(2)
-
-  modelo |>
-    broom::tidy() |>
-    dplyr::filter(term != "(Intercept)") |>
-    dplyr::rename("Predictor" = term,
-                  "z" = statistic,
-                  "p" = p.value) |>
-    dplyr::mutate(Species = "Rhinella gr. margaritifera",
-                  `pseudo-R²` = r2[2],
-                  Model = nome,
-                  p = dplyr::if_else(p < 0.01,
-                                     "< 0.01",
-                                     p |> round(2) |> as.character())) |>
-    dplyr::relocate(c(Species, Model), .before = Predictor)
+    modelo |>
+      broom::tidy() |>
+      dplyr::filter(term != "(Intercept)") |>
+      dplyr::rename("Predictor" = term,
+                    "z" = statistic,
+                    "p" = p.value) |>
+      dplyr::mutate(Species = "Rhinella gr. margaritifera",
+                    `pseudo-R²` = r2[2],
+                    Model = nome,
+                    p = dplyr::if_else(p < 0.01,
+                                       "< 0.01",
+                                       p |> round(2) |> as.character())) |>
+      dplyr::relocate(c(Species, Model), .before = Predictor)
 
   },
   .progress = TRUE)
