@@ -429,7 +429,9 @@ ls(pattern = "^modelos_") |>
         \(modelo, nome){
 
           modelo |> marginaleffects::avg_comparisons() |>
-            as.data.frame()
+            as.data.frame() |>
+            dplyr::mutate(estimate = estimate |> round(4),
+                          std.error = std.error |> round(4))
 
           }
         ) |>
