@@ -365,7 +365,8 @@ sts_df <- ls(pattern = "^resultados_") |>
                                    SE |> round(4)),
                 Predictor = Predictor |>
                   stringr::str_replace("Hydric", "Water") |>
-                  stringr::str_remove_all("`")) |>
+                  stringr::str_remove_all("`"),
+                z = z |> round(2)) |>
   dplyr::select(-c(Model, β1, SE)) |>
   dplyr::relocate(`β1 ± SE`, .after = Predictor) |>
   dplyr::mutate(Species = dplyr::case_when(Predictor == "Temperature" ~ NA,
