@@ -262,13 +262,24 @@ resultados_adenomera
 
 ### Criar modelos ----
 
-modelos_rhinella <- purrr::map(c(5, 7, 9:11), \(id){
+modelos_rhinella <- purrr::map(
+  df_ocupacao[c(5, 7, 9:11)] |>
+    janitor::clean_names() |>
+    names(),
+  \(var){
 
-  modelo <- glm(`Rhinella gr. margaritifera` ~ .,
-                data = df_ocupacao[, c(4, id, 8)],
-                family = poisson(link = "log"))
+    formula <- paste0("rhinella_gr_margaritifera ~ ", var, " + temperature") |>
+      as.formula()
 
-})
+    modelo <- glm(formula,
+                  data = df_ocupacao |>
+                    janitor::clean_names(),
+                  family = poisson(link = "log"))
+
+    },
+  .progress = TRUE) |>
+  purrr::set_names(df_ocupacao[c(5, 7, 9:11)] |>
+                     names())
 
 modelos_rhinella
 
