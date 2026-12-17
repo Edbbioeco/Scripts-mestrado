@@ -16,6 +16,8 @@ library(performance)
 
 library(broom)
 
+library(ftExtra)
+
 library(flextable)
 
 library(ggeffects)
