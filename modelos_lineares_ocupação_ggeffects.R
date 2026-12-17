@@ -179,13 +179,24 @@ resultados_pristimantis
 
 ### Crir modelos ----
 
-modelos_adenomera <- purrr::map(c(5, 7, 9:11), \(id){
+modelos_adenomera <- purrr::map(
+  df_ocupacao[c(5, 7, 9:11)] |>
+    janitor::clean_names() |>
+    names(),
+  \(var){
 
-  modelo <- glm(`Adenomera aff. hylaedactyla` ~ .,
-                data = df_ocupacao[, c(3, id, 8)],
-                family = poisson(link = "log"))
+    formula <- paste0("adenomera_aff_hylaedactyla ~ ", var, " + temperature") |>
+      as.formula()
 
-})
+    glm(formula,
+        data = df_ocupacao |>
+          janitor::clean_names(),
+        family = poisson(link = "log"))
+
+    },
+  .progress = TRUE) |>
+  purrr::set_names(df_ocupacao[c(5, 7, 9:11)] |>
+                     names())
 
 modelos_adenomera
 
