@@ -260,6 +260,8 @@ resultados_adenomera
 
 ## Rhinella hoogmoedi ----
 
+### Criar modelos ----
+
 modelos_rhinella <- purrr::map(c(5, 7, 9:11), \(id){
 
   modelo <- glm(`Rhinella gr. margaritifera` ~ .,
