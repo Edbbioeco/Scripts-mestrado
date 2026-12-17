@@ -228,6 +228,8 @@ purrr::imap(
     },
   .progress = TRUE)
 
+### Criar dataframe dos resultados ----
+
 resultados_adenomera <- map2_dfr(
   c(5, 7, 9:11),
   modelos_adenomera,
