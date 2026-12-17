@@ -200,6 +200,8 @@ modelos_adenomera <- purrr::map(
 
 modelos_adenomera
 
+### Pressupostos dos modelos ----
+
 purrr::map2(c(5, 7, 9:11), modelos_adenomera, \(id, modelo){
 
   nome <- df_ocupacao[, id] |> names()
