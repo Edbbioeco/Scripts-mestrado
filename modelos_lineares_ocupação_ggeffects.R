@@ -431,7 +431,15 @@ ls(pattern = "^modelos_") |>
           modelo |> marginaleffects::avg_comparisons() |>
             as.data.frame() |>
             dplyr::mutate(estimate = estimate |> round(4),
-                          std.error = std.error |> round(4))
+                          std.error = std.error |> round(4),
+                          p.value = dplyr::case_when(
+
+                            p.value < 0.01 ~ "< 0.01",
+                            .default = p.value |>
+                              round(4) |>
+                              as.character()
+
+                            ))
 
           }
         ) |>
