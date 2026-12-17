@@ -388,7 +388,6 @@ sts_df_flex <- sts_df |>
   flextable::align(align = "center", part = "all") |>
   flextable::width(j = c(1, 3), width = 1.5) |>
   flextable::width(j = 6, width = 1) |>
-  # flextable::italic(j = 1, part = "body") |>
   flextable::fontsize(size = 12, part = "all") |>
   flextable::bg(part = "all", bg = "white") |>
   ftExtra::colformat_md(j = 1,
@@ -401,7 +400,6 @@ sts_df_flex_destacado <- sts_df |>
   flextable::align(align = "center", part = "all") |>
   flextable::width(j = c(1, 3), width = 1.5) |>
   flextable::width(j = 6, width = 1) |>
-  flextable::italic(j = 1, part = "body") |>
   flextable::fontsize(size = 12, part = "all") |>
   flextable::bg(part = "all", bg = "white") |>
   flextable::bg(i = ~abs(z) > 1.96, bg = "gray")
