@@ -364,6 +364,7 @@ sts_df <- ls(pattern = "^resultados_") |>
                                    " ± ",
                                    SE |> round(4)),
                 Predictor = Predictor |>
+                  stringr::str_to_title() |>
                   stringr::str_replace("Hydric", "Water") |>
                   stringr::str_remove_all("`"),
                 z = z |> round(2)) |>
