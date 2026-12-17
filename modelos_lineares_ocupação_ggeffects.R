@@ -348,10 +348,13 @@ resultados_rhinella
 sts_df <- ls(pattern = "^resultados_") |>
   mget(envir = globalenv()) |>
   dplyr::bind_rows() |>
+  dplyr::mutate(Species = paste0("*", Species, "*") |>
+                  stringr::str_replace_all(c("aff." = "* aff. *",
+                                             "gr." = "* gr. *"))) |>
   dplyr::arrange(Species = Species |>
-                   forcats::fct_relevel(c("Pristimantis ramagii",
-                                          "Adenomera aff. hylaedactyla",
-                                          "Rhinella gr. margaritifera")),
+                   forcats::fct_relevel(c("*Pristimantis ramagii*",
+                                          "*Adenomera* aff. *hylaedactyla*",
+                                          "*Rhinella* gr. *margaritifera*")),
                  Model = Model |>
                    forcats::fct_relevel(c("Leaf-litter depth",
                                           "Canopy openness",
