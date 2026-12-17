@@ -311,6 +311,8 @@ purrr::imap(
     },
   .progress = TRUE)
 
+### Criar dataframe dos resultados ----
+
 resultados_rhinella <- map2_dfr(
   c(5, 7, 9:11),
   modelos_rhinella,
