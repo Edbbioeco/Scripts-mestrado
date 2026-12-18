@@ -541,6 +541,64 @@ df_tendencia
 
 ## Pristimantis ramagii ----
 
+graficos_modelos_lineares <- purrr::pmap(
+  list(sps = df_ocupacao[2:4] |>
+         names(),
+       sps_tag = paste0("<i>",
+                        df_ocupacao[2:4] |>
+                          names(),
+                        "</i> abundance") |>
+         stringr::str_replace_all(c(" aff. " = "</i> aff. <i>",
+                                    " gr. " = "</i> gr. <i>")),
+       seq = list(seq(5, 30, 5),
+                  seq(5, 17, 2),
+                  seq(0, 12, 2))),
+  \(sps, sps_tag, seq){
+
+    df_ocupacao |>
+      tidyr::pivot_longer(cols = c(5, 7, 9:11),
+                          names_to = "Preditor",
+                          values_to = "Valor preditor") |>
+      dplyr::mutate(Preditor = dplyr::case_when(
+        Preditor == "Hydric stream distance" ~ "Water stream distance",
+        .default = Preditor),
+        Preditor = Preditor |>
+          forcats::fct_relevel(c("Leaf-litter depth",
+                                 "Canopy openness",
+                                 "Edge distance",
+                                 "Elevation",
+                                 "Water stream distance"))) |>
+      ggplot(aes(`Valor preditor`, .data[[sps]])) +
+      geom_point(color = "black",
+                 size = 3.5) +
+      facet_wrap(~Preditor, scales = "free_x") +
+      geom_line(data = df_tendencia |>
+                  dplyr::filter(Species == sps &
+                                  Preditor %in% preditores_sig[[sps]]),
+                aes(`Valor preditor`, Predicted), color = "blue", linewidth = 1) +
+      labs(x = "Predictor value",
+           y = sps_tag) +
+      scale_y_continuous(breaks = seq) +
+      theme_bw() +
+      theme(axis.text = element_text(color = "black", size = 15),
+            axis.title = element_text(color = "black", size = 15),
+            axis.title.y = ggtext::element_markdown(color = "black", size = 15),
+            panel.border = element_rect(color = "black", linewidth = 1),
+            strip.text = element_text(color = "black", size = 20),
+            strip.background = element_rect(color = "black", linewidth = 1),
+            legend.position = "none",
+            title = element_text(color = "black", size = 15),
+            panel.grid = element_line(color = "gray60"),
+            panel.grid.minor = element_blank(),
+            panel.background = element_rect(color = "black", linewidth = 1))
+
+    },
+  .progress = TRUE) |>
+  purrr::set_names(df_ocupacao[2:4] |>
+                     names())
+
+graficos_modelos_lineares
+
 df_ocupacao |>
   tidyr::pivot_longer(cols = c(5, 7, 9:11),
                       names_to = "Preditor",
