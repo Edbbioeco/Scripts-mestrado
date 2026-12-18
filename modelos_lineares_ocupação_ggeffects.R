@@ -473,7 +473,8 @@ preditores_sig <- purrr::map(
   purrr::set_names(sts_df |>
                      tidyr::drop_na() |>
                      dplyr::pull(Species) |>
-                     unique())
+                     unique() |>
+                     stringr::str_remove_all("\\*"))
 
 preditores_sig
 
