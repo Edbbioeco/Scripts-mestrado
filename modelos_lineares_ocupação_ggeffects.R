@@ -560,7 +560,7 @@ df_ocupacao |>
   facet_wrap(~Preditor, scales = "free_x") +
   geom_line(data = df_tendencia |>
               dplyr::filter(Species == "Pristimantis ramagii" &
-                              Preditor %in% prediotores_pristimantis),
+                              Preditor %in% preditores_sig[["Pristimantis ramagii"]]),
             aes(`Valor preditor`, Predicted), color = "blue", linewidth = 1) +
   labs(x = "Predictor value",
        y = "<i>Pristimantis ramagii</i> abundance") +
