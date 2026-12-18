@@ -576,9 +576,7 @@ df_ocupacao |>
         title = element_text(color = "black", size = 15),
         panel.grid = element_line(color = "gray60"),
         panel.grid.minor = element_blank(),
-        panel.background = element_rect(color = "black", linewidth = 1)) +
-  ggview::canvas(height = 10,
-                 width = 12)
+        panel.background = element_rect(color = "black", linewidth = 1))
 
 ggsave(filename = "C:/Users/LENOVO/OneDrive/Documentos/projeto mestrado/dados/modelo_abundancia_pristimantis_multiplo_ggeffects.png",
        height = 10, width = 12)
