@@ -539,7 +539,7 @@ df_tendencia <- purrr::pmap_dfr(
 
 df_tendencia
 
-## Pristimantis ramagii ----
+## Criar gráfico ----
 
 graficos_modelos_lineares <- purrr::pmap(
   list(sps = df_ocupacao[2:4] |>
