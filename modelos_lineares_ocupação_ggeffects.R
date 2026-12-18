@@ -495,6 +495,7 @@ sps <- c("Pristimantis ramagii",
 sps
 
 variavel <- df_ocupacao |>
+  janitor::clean_names() |>
   dplyr::select(c(5, 7, 9:11)) |>
   names() |>
   rep(3)
