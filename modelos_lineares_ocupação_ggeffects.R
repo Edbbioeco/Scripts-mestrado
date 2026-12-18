@@ -466,6 +466,8 @@ preditores_sig <- purrr::map(
       dplyr::filter(Species == sps &
                       abs(z) > 1.96 &
                       Predictor != "Temperature") |>
+      dplyr::mutate(Predictor = Predictor |>
+                      stringr::str_replace("Leaf litter", "Leaf-litter")) |>
       dplyr::pull(Predictor)
 
     },
