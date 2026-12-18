@@ -524,6 +524,7 @@ df_tendencia <- purrr::pmap_dfr(
                 Preditor = Preditor |>
                   stringr::str_to_title() |>
                   stringr::str_replace_all("_", " ") |>
+                  stringr::str_replace("Leaf litter", "Leaf-litter") |>
                   forcats::fct_relevel(c("Leaf-litter depth",
                                          "Canopy openness",
                                          "Edge distance",
