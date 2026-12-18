@@ -599,6 +599,25 @@ graficos_modelos_lineares <- purrr::pmap(
 
 graficos_modelos_lineares
 
+## Salvar gráficos ----
+
+purrr::map2(
+  graficos_modelos_lineares,
+  df_ocupacao[2:4] |>
+    names() |>
+    stringr::word(1) |>
+    stringr::str_to_lower(),
+  \(grafico, sps){
+
+    ggsave(plot = grafico,
+           filename = paste0("C:/Users/LENOVO/OneDrive/Documentos/projeto mestrado/dados/modelo_abundancia_",
+                             sps,
+                             "_multiplo_ggeffect.png"),
+           height = 10, width = 12)
+
+    },
+  .progress = TRUE)
+
 # Gráficos com as estatísticas ----
 
 ## Estatísticas ----
